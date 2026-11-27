@@ -1,0 +1,31 @@
+name: Example script bug | 示例脚本问题
+description: A runnable example fails, or an assertion does not prove what the chapter claims | 示例运行失败，或断言不足以支撑章节论断
+labels: ["example-bug"]
+body:
+  - type: input
+    id: example
+    attributes:
+      label: Example and chapter | 示例与章节
+      placeholder: tool_reliability_suite.py in 06 / 03_Tool_Reliability_Idempotency_and_Loops.md
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment | 运行环境
+      placeholder: Python 3.11, Ubuntu 22.04, package versions
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Error output | 报错输出
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior | 期望行为
+    validations:
+      required: false

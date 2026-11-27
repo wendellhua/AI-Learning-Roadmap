@@ -1,0 +1,26 @@
+name: Content error | 内容勘误
+description: Report a wrong fact, stale data, broken link or flawed explanation | 反馈事实错误、过期数据、失效链接或讲解缺陷
+labels: ["content-error"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page | 所在页面
+      description: Path or URL of the chapter | 章节路径或链接
+      placeholder: docs/06_AI_Interview_and_Career/01_Agent_Interview_Bible/03_Tool_Reliability_Idempotency_and_Loops.md
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong | 问题是什么
+      description: Quote the sentence or number | 请引用有问题的句子或数字
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence | 依据
+      description: A primary source (paper, vendor doc, upstream code) is best | 最好提供一手来源（论文、官方文档、上游代码）
+    validations:
+      required: true
