@@ -14,13 +14,23 @@
     },
     {
       "pattern": "^https://wendellhua.github.io/AI-Learning-Roadmap/.*"
+    },
+    {
+      "pattern": "^https://www.mckinsey.com/"
+    },
+    {
+      "pattern": "^https://www.codebuddy.ai/"
     }
-
-
   ],
   "timeout": "30s",
   "retryOn429": true,
   "retryCount": 5,
   "fallbackRetryDelay": "30s",
-  "aliveStatusCodes": [200, 206, 301, 302, 403]
+  "aliveStatusCodes": [
+    200,
+    206,
+    301,
+    302,
+    403
+  ]
 }
