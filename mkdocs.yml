@@ -1,6 +1,6 @@
 site_name: AI Learning Roadmap | AI学习路线图
-site_description: The ultimate, first-principles guide to mastering AGI. 从第一性原理出发的 AGI 终极学习指南。
-site_author: AI Learning Community
+site_description: The ultimate, first-principles guide to mastering AGI & Production AI Engineering. 从第一性原理出发的 AI 工程终极学习指南。
+site_author: wendellhua
 site_url: https://wendellhua.github.io/AI-Learning-Roadmap/
 repo_url: https://github.com/wendellhua/AI-Learning-Roadmap
 repo_name: wendellhua/AI-Learning-Roadmap
@@ -39,76 +39,105 @@ theme:
     repo: fontawesome/brands/github
 
 # Navigation
-
 nav:
   - 🚀 Welcome | 欢迎: index.md
+  - 🧭 00. First Principles | 第一性原理:
+    - Overview | 概览: 00_First_Principles/index.md
+    - First Principles & Reasoning | 万物拆解与推理框架: 00_First_Principles/01_First_Principles_and_Reasoning.md
+    - AI-Native Research SOP | AI原生技术研究法: 00_First_Principles/02_AI_Native_Research_and_Learning.md
+  - 🧠 01. LLM Foundations | 大模型与模型工程:
+    - Overview | 概览: 01_LLM_Foundations/index.md
+    - Math & ML/DL Fundamentals | 数学与深度学习原理: 01_LLM_Foundations/01_Math_and_ML_Foundations.md
+    - Transformer & Emergence | Transformer与智能涌现: 01_LLM_Foundations/02_Transformer_and_Emergence.md
+    - AI Hardware & VRAM Math | 算力硬件与显存核算: 01_LLM_Foundations/03_AI_Hardware_and_Workstation.md
+    - 2026 Frontier Models Selection | 前沿模型对比与选型: 01_LLM_Foundations/04_Frontier_Models_Benchmark_and_Selection.md
+    - Local Serving & Quantization | 本地部署、量化与vLLM: 01_LLM_Foundations/05_Local_Serving_Quantization_Ollama_vLLM.md
+    - Prompt Eng & System Prompts | 结构化提示词与逆向剖析: 01_LLM_Foundations/06_Prompt_Engineering_and_System_Prompts.md
+    - Fine-Tuning & QLoRA | LLaMA-Factory与QLoRA微调: 01_LLM_Foundations/07_Fine_Tuning_LLaMA_Factory_QLoRA.md
+    - Safety & World Models | 安全对齐、世界模型与具身: 01_LLM_Foundations/08_Safety_Alignment_and_World_Models.md
+  - 🗄️ 02. RAG & Data Infra | 知识库、RAG与数据基座:
+    - Overview | 概览: 02_RAG_and_Data_Infra/index.md
+    - Modern Toolchain (uv & Jupyter) | 现代研发工具链: 02_RAG_and_Data_Infra/01_Modern_Python_Toolchain_uv_Jupyter.md
+    - Production Storage & DuckDB OLAP | 生产级存储与千万级OLAP: 02_RAG_and_Data_Infra/02_Production_Storage_and_DuckDB_OLAP.md
+    - Vector DBs & Hybrid Search | 向量库与Milvus混合检索: 02_RAG_and_Data_Infra/03_Vector_Databases_Milvus_Qdrant.md
+    - Agentic RAG & GraphRAG | 从基础RAG到自愈Agentic RAG: 02_RAG_and_Data_Infra/04_RAG_Evolution_to_Agentic_and_GraphRAG.md
+    - 2026 Knowledge Base & CodeWiki | 2026知识库趋势与代码知识库: 02_RAG_and_Data_Infra/05_Enterprise_Knowledge_Base_Trends_2026.md
+  - 🤖 03. AI Agent Dev | Agent全栈开发:
+    - Overview | 概览: 03_AI_Agent_Development/index.md
+    - Tech Stack & Frameworks | 技术栈全景与框架选型: 03_AI_Agent_Development/01_2026_Agent_Tech_Stack_and_Frameworks.md
+    - Async & Structured Output | 异步底座与结构化输出: 03_AI_Agent_Development/02_Model_Invocation_and_Structured_Output.md
+    - Context Engineering | 上下文工程与消息裁剪: 03_AI_Agent_Development/03_Context_Engineering_and_Trimming.md
+    - Tools & Sandboxes | 工具体系与安全沙箱: 03_AI_Agent_Development/04_Tool_System_and_Secure_Sandboxes.md
+    - Memory & PostgreSQL | 长短期记忆与PostgreSQL: 03_AI_Agent_Development/05_Agent_Memory_Architecture_and_Postgres.md
+    - Runtime & Middleware | 运行时三剑客与中间件: 03_AI_Agent_Development/06_LangGraph_Runtime_and_Middleware.md
+    - Graph Control & HITL | 动态图控制流与人机协同: 03_AI_Agent_Development/07_Dynamic_Graph_Control_and_HITL.md
+    - MCP Full-Stack | MCP协议全栈实战: 03_AI_Agent_Development/08_MCP_Protocol_FullStack_Practice.md
+    - Agent Skills Engineering | Skills构建模式与打磨: 03_AI_Agent_Development/09_Agent_Skills_Design_and_Engineering.md
+    - Multi-Agent & Dify | 多智能体协作与Dify: 03_AI_Agent_Development/10_Multi_Agent_Orchestration_and_Dify.md
+    - Observability & Serving | 可观测性与生产部署: 03_AI_Agent_Development/11_Observability_Tracing_and_Deployment.md
+  - ⚡ 04. AI Coding & SDD | AI编程与规范驱动:
+    - Overview | 概览: 04_AI_Coding_and_SDD/index.md
+    - Systematic AI Coding | 复杂工程AI编程法则: 04_AI_Coding_and_SDD/01_Systematic_AI_Coding_Mastery.md
+    - AI SDD with OpenSpec | 规范驱动开发标准流: 04_AI_Coding_and_SDD/02_AI_SDD_Workflow_Cursor_Claude_OpenSpec.md
+    - Hardcore AI IDEs | Cursor与CodeBuddy单兵工作室: 04_AI_Coding_and_SDD/03_Hardcore_AI_IDEs_Cursor_and_CodeBuddy.md
+  - 🔬 05. Open-Source Dive | 开源项目深度拆解:
+    - Overview | 概览: 05_Open_Source_Deep_Dive/index.md
+    - 5.1 Claude Code:
+      - Architecture & Context Assembly | 架构与上下文组装: 05_Open_Source_Deep_Dive/01_Claude_Code/01_Architecture_and_Context_Assembly.md
+      - Skills & CLAUDE.md Memory | Skill与规则记忆: 05_Open_Source_Deep_Dive/01_Claude_Code/02_AgentSkills_and_CLAUDE_md_Memory.md
+      - Permissions, MCP & Tool Search | 权限、MCP与工具检索: 05_Open_Source_Deep_Dive/01_Claude_Code/03_MCP_and_ToolSearch_Mechanism.md
+    - 5.2 OpenAI Agents SDK:
+      - Architecture, Model & Prompt | 架构、模型适配与提示词: 05_Open_Source_Deep_Dive/02_OpenAI_Agents_Impl/01_Architecture_Model_and_Prompt.md
+      - Agent Loop & Memory Compression | Agent循环与记忆压缩: 05_Open_Source_Deep_Dive/02_OpenAI_Agents_Impl/02_Agent_Loop_and_Memory_Compression.md
+      - MCP, Handoff & Guardrails | MCP客户端、交接与护栏: 05_Open_Source_Deep_Dive/02_OpenAI_Agents_Impl/03_MCP_Client_and_Handoff_Guardrails.md
+    - 5.3 MiniTutor:
+      - Architecture & Event Protocol | 架构与事件流协议: 05_Open_Source_Deep_Dive/03_MiniTutor/01_Architecture_and_Event_Protocol.md
+      - Loop & Capability Orchestrator | 循环引擎与能力编排: 05_Open_Source_Deep_Dive/03_MiniTutor/02_Agent_Loop_and_Capability_Orchestrator.md
+      - RAG, Deep Research & Memory | 版本化RAG、深度研究与记忆: 05_Open_Source_Deep_Dive/03_MiniTutor/03_RAG_DeepResearch_and_Memory_Skill.md
+      - Turn Runtime & Web Frontend | 回合运行时与前端工程: 05_Open_Source_Deep_Dive/03_MiniTutor/04_Session_Runtime_API_and_Web_Frontend.md
+    - 5.4 next-ai-draw-io:
+      - Architecture & Compact XML | 架构与紧凑记法内核: 05_Open_Source_Deep_Dive/04_Next_AI_Draw_IO/01_Architecture_and_Compact_XML_Engine.md
+      - Chat Engine & Client Tools | 回合引擎与浏览器侧工具执行: 05_Open_Source_Deep_Dive/04_Next_AI_Draw_IO/02_Chat_Engine_and_Client_Tool_Execution.md
+      - Validation, Security, MCP & Desktop | 视觉校验、安全、MCP与桌面端: 05_Open_Source_Deep_Dive/04_Next_AI_Draw_IO/03_Visual_Validation_MCP_and_Desktop.md
+    - 5.5 graphify:
+      - Architecture & AST Contract | 架构与AST数据契约: 05_Open_Source_Deep_Dive/05_Graphify/01_Architecture_and_TreeSitter_AST.md
+      - Cross-File Resolution & LLM Extraction | 跨文件解析与语义抽取: 05_Open_Source_Deep_Dive/05_Graphify/02_CrossFile_Cache_and_LLM_Semantic_Extract.md
+      - Graph Build & Communities | 图构建、去重与社区发现: 05_Open_Source_Deep_Dive/05_Graphify/03_Graph_Build_Deduplication_and_Community.md
+      - Query Engine, Reports & MCP | 查询引擎、报告与MCP: 05_Open_Source_Deep_Dive/05_Graphify/04_Query_Engine_Visualization_and_MCP.md
+    - 5.6 paperclip:
+      - Architecture, Contract & DB | 架构、共享契约与数据层: 05_Open_Source_Deep_Dive/06_Paperclip/01_Architecture_Shared_Contract_and_DB.md
+      - Task Model & Heartbeat Engine | 任务模型与心跳引擎: 05_Open_Source_Deep_Dive/06_Paperclip/02_Agent_Company_Task_and_Heartbeat_Engine.md
+      - Adapters, Cost & Governance | 适配器、成本与治理: 05_Open_Source_Deep_Dive/06_Paperclip/03_Adapters_Cost_Governance_and_Kanban_UI.md
+    - 5.7 GitHub Curated Tour:
+      - AI-Native Open Source Apps | AI原生开源应用精读: 05_Open_Source_Deep_Dive/07_GitHub_Curated/01_AI_Native_Open_Source_Apps.md
+      - Hardcore CS & AI Repositories | 硬核计算机与AI资源库: 05_Open_Source_Deep_Dive/07_GitHub_Curated/02_Hardcore_CS_and_AI_Repositories.md
+  - 🎯 06. Interview & Evals | AI面试与评测体系:
+    - Overview | 概览: 06_AI_Interview_and_Career/index.md
+    - 6.1 Agent Interview Bible:
+      - 01. Architecture & Selection | 定义、边界与三层架构: 06_AI_Interview_and_Career/01_Agent_Interview_Bible/01_Architecture_and_Selection.md
+      - 02. Skills, MCP & Routing | 三层底座与技能动态路由: 06_AI_Interview_and_Career/01_Agent_Interview_Bible/02_Skills_MCP_and_Retrieval_Routing.md
+      - 03. Tool Reliability & Idempotency | 工具可靠性、幂等与防死循环: 06_AI_Interview_and_Career/01_Agent_Interview_Bible/03_Tool_Reliability_Idempotency_and_Loops.md
+      - 04. Context & Multi-Agent Handoff | 上下文工程与多Agent委派: 06_AI_Interview_and_Career/01_Agent_Interview_Bible/04_Context_Engineering_and_MultiAgent.md
+      - 05. Long-Term Memory & Ledgers | 长期记忆、冲突消解与跨会话台账: 06_AI_Interview_and_Career/01_Agent_Interview_Bible/05_Memory_System_and_CrossSession_State.md
+      - 06. Multi-Intent & 3-Layer Funnel | 多意图识别与三层流量漏斗: 06_AI_Interview_and_Career/01_Agent_Interview_Bible/06_Intent_Recognition_and_Layered_Funnel.md
+      - 07. Evals, Completion & Alerting | 不虚高评测、终态验真与静默告警: 06_AI_Interview_and_Career/01_Agent_Interview_Bible/07_Evaluation_Alerting_and_Completion.md
+      - 08. Cost, Checkpoints & Industrial | 成本治理、断点续跑与工业铁律: 06_AI_Interview_and_Career/01_Agent_Interview_Bible/08_Cost_Control_Checkpointing_and_Production.md
+      - 09. Vector DB Selection | 向量数据库选型四把尺子: 06_AI_Interview_and_Career/01_Agent_Interview_Bible/09_Vector_DB_Selection_and_Tradeoffs.md
+    - 6.2 Evaluation Methodology:
+      - LLM Benchmarking & Multimodal QA | 本地量化测评与多模态双轨QA: 06_AI_Interview_and_Career/02_Evaluation_Methodology/01_LLM_and_App_Quality_Assurance.md
+      - Agent Evals & Top-5 Platforms | Agent评测工程与TOP5平台: 06_AI_Interview_and_Career/02_Evaluation_Methodology/02_Agent_Evals_and_Top5_Industry_Solutions.md
+      - Enterprise Rollout Playbook & TCO | 企业级五阶段实施与TCO账本: 06_AI_Interview_and_Career/02_Evaluation_Methodology/03_Enterprise_Agent_Implementation_Guide.md
+    - 6.3 Career & Resume:
+      - AI-Era Career & 6-Pillar Model | AI时代职业规划与六维能力: 06_AI_Interview_and_Career/03_Career_and_Resume/01_AI_Era_Career_Planning_and_Competencies.md
+      - Resume Guide & AI Resume Pro | 高转化简历重构与AI Resume Pro: 06_AI_Interview_and_Career/03_Career_and_Resume/02_AI_Engineer_Resume_Guide_and_ResumePro.md
   - 🏗️ Hardcore Lab | 实验室: lab/index.md
-  - 📐 Prerequisites | 预备知识:
-    - Overview | 概览: 00_Prerequisites/index.md
-    - Mathematics for AI | AI数学基础: 00_Prerequisites/01_Mathematics_for_AI.md
-    - ML/DL Fundamentals | 机器学习基础: 00_Prerequisites/02_ML_DL_Fundamentals.md
-  - 🔧 AI Hardware | AI硬件:
-    - Overview | 概览: 01_AI_Foundations_and_Hardware/index.md
-    - Global AI Hardware | 全球AI硬件: 01_AI_Foundations_and_Hardware/01_Global_AI_Hardware_Landscape.md
-    - Hardware Selection | 硬件选购: 01_AI_Foundations_and_Hardware/02_Hardware_Selection_Guide.md
-  - 🧠 LLM Core | 大模型核心:
-    - Overview | 概览: 02_LLM_Core_Concepts/index.md
-    - Transformer Architecture | Transformer架构: 02_LLM_Core_Concepts/00_Transformer_Architecture_Deep_Dive.md
-    - Mainstream Models | 主流模型: 02_LLM_Core_Concepts/01_Mainstream_Models_Overview.md
-    - Deep Dive Models | 模型深度解析: 02_LLM_Core_Concepts/02_Deep_Dive_Models.md
-    - Emergent Abilities | 涌现能力: 02_LLM_Core_Concepts/03_Emergent_Abilities_and_Intelligence.md
-    - Model Selection | 模型选择: 02_LLM_Core_Concepts/03_Model_Selection_Strategy.md
-    - How Machines Learn | 机器学习原理: 02_LLM_Core_Concepts/04_How_Machines_Learn.md
-    - World Models | 世界模型: 02_LLM_Core_Concepts/05_World_Models_Deep_Dive.md
-  - 💻 Local Deployment | 本地部署:
-    - Overview | 概览: 03_Local_Deployment_and_Quantization/index.md
-    - Ollama GPU Acceleration | Ollama加速: 03_Local_Deployment_and_Quantization/01_Ollama_GPU_Acceleration.md
-    - Model Quantization | 模型量化: 03_Local_Deployment_and_Quantization/02_Model_Quantization_Guide.md
-    - Local Model Evaluation | 本地评估: 03_Local_Deployment_and_Quantization/03_Local_Model_Evaluation.md
-  - ✍️ Prompt Engineering | 提示工程:
-    - Overview | 概览: 04_Prompt_Engineering/index.md
-    - System Prompts | 系统提示词: 04_Prompt_Engineering/01_System_Prompts_Analysis.md
-    - Best Practices | 最佳实践: 04_Prompt_Engineering/02_Prompt_Engineering_Best_Practices.md
-    - Advanced Techniques | 高级技巧: 04_Prompt_Engineering/03_Advanced_Prompting_Techniques.md
-    - AI for Research | AI做研究: 04_Prompt_Engineering/04_AI_for_Research.md
-  - 🔍 RAG & Fine-tuning | RAG与微调:
-    - Overview | 概览: 05_RAG_and_Fine_tuning/index.md
-    - RAG Fundamentals | RAG基础: 05_RAG_and_Fine_tuning/01_RAG_Fundamentals.md
-    - Advanced RAG | 高级RAG: 05_RAG_and_Fine_tuning/02_Advanced_RAG_Techniques.md
-    - Fine-tuning Guide | 微调指南: 05_RAG_and_Fine_tuning/03_Fine_tuning_Guide.md
-  - 🤖 AI Agents | AI智能体:
-    - Overview | 概览: 06_AI_Agent_Development/index.md
-    - Agent Frameworks | Agent框架: 06_AI_Agent_Development/01_Agent_Frameworks_Comparison.md
-    - Web Automation | 网页自动化: 06_AI_Agent_Development/02_Web_Automation_Agent_ByteBot.md
-    - Game AI Agent | 游戏AI: 06_AI_Agent_Development/03_Game_AI_Agent_G_Agent.md
-    - AI Native Workflow | AI原生工作流: 06_AI_Agent_Development/04_AI_Native_Workflow.md
-  - 🛡️ AI Safety | AI安全:
-    - Overview | 概览: 07_AI_Ethics_and_Safety/index.md
-    - Safety and Alignment | 安全与对齐: 07_AI_Ethics_and_Safety/01_AI_Safety_and_Alignment.md
-    - Prompt Injection | 提示注入: 07_AI_Ethics_and_Safety/02_Prompt_Injection_and_Defense.md
-  - 🚀 Future Trends | 未来趋势:
-    - Overview | 概览: 08_Future_Trends/index.md
-    - Future Overview | 趋势概览: 08_Future_Trends/01_Future_Trends_Overview.md
-    - Embodied AI | 具身智能: 08_Future_Trends/02_Embodied_AI_Deep_Dive.md
-  - 🎯 AI Applications | AI应用学习:
-    - Overview | 概览: 09_AI_Applications_Learning/index.md
-    - Domain Expert Prompts | 领域专家提示词: 09_AI_Applications_Learning/01_Domain_Expert_Prompts.md
-    - AI Coding Mastery | AI编程专家之路: 09_AI_Applications_Learning/02_AI_Coding_Mastery.md
-    - AI for Research | AI做技术研究: 09_AI_Applications_Learning/03_AI_Technical_Research.md
-    - AI Children Education | AI儿童教育: 09_AI_Applications_Learning/04_AI_Children_Education.md
-    - AI-Native Learner | AI原生学习者: 09_AI_Applications_Learning/05_AI_Native_Learner.md
-    - Global App Deployment | APP出海部署: 09_AI_Applications_Learning/06_Global_App_Deployment.md
-    - Dify & Solopreneur | Dify与一人公司实战: 09_AI_Applications_Learning/07_Dify_Solopreneur_Guide.md
-
-  - 📚 Resources | 资源库:
-    - Overview | 概览: 10_Best_Resources/index.md
-    - Top GitHub Repos | GitHub精选: 10_Best_Resources/01_Top_GitHub_Repositories.md
-
 
 # Extensions
 markdown_extensions:
   - admonition
   - pymdownx.details
+  - pymdownx.arithmatex:
+      generic: true
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
@@ -139,17 +168,16 @@ plugins:
 
 # Customization
 extra_javascript:
+  - https://unpkg.com/katex@0.16.9/dist/katex.min.js
+  - https://unpkg.com/katex@0.16.9/dist/contrib/auto-render.min.js
+  - js/katex.js
   - js/tts.js
 
 extra_css:
+  - https://unpkg.com/katex@0.16.9/dist/katex.min.css
   - css/tts.css
 
 extra:
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/wendellhua/AI-Learning-Roadmap
-    - icon: fontawesome/brands/twitter
-      link: https://twitter.com/elonmusk
-    - icon: fontawesome/brands/x-twitter
-      link: https://x.com/elonmusk
-

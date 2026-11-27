@@ -1,26 +1,46 @@
-document.addEventListener("DOMContentLoaded", function() {
-    // Check if speech synthesis is supported
-    if (!('speechSynthesis' in window)) {
-        console.log("Text-to-speech not supported.");
+document.addEventListener("DOMContentLoaded", function () {
+    if (!("speechSynthesis" in window)) {
+        console.log("Text-to-speech not supported in this browser.");
         return;
     }
 
     var synth = window.speechSynthesis;
     var speaking = false;
     var paused = false;
-    var currentUtterance = null;
+    var queue = [];
+    var currentIndex = 0;
+    var currentMode = localStorage.getItem("tts_lang_mode") || "zh"; // "zh" | "en" | "bi"
 
-    // Create the floating button
-    var btn = document.createElement("button");
-    btn.id = "tts-button";
-    btn.innerHTML = '<span class="tts-icon">🔊</span> <span class="tts-text">Listen</span>';
-    btn.title = "Listen to this page";
-    document.body.appendChild(btn);
+    // Build floating TTS control bar
+    var container = document.createElement("div");
+    container.id = "tts-Widget";
+    container.innerHTML =
+        '<button id="tts-button" title="Listen to this page">' +
+        '  <span class="tts-icon">🔊</span> <span class="tts-text">Listen</span>' +
+        "</button>" +
+        '<select id="tts-mode-select" title="Select TTS Language Mode / 选择语音朗读语言">' +
+        '  <option value="zh">🇨🇳 中文导读</option>' +
+        '  <option value="en">🇬🇧 English</option>' +
+        '  <option value="bi">🌐 双语朗读</option>' +
+        "</select>" +
+        '<button id="tts-stop-button" title="Stop / 停止" style="display:none;">⏹</button>';
+    document.body.appendChild(container);
 
-    // Style is handled in css/tts.css, but we add basic positioning here just in case
-    // (Actually, better to keep it all in CSS)
+    var btn = document.getElementById("tts-button");
+    var modeSelect = document.getElementById("tts-mode-select");
+    var stopBtn = document.getElementById("tts-stop-button");
+    modeSelect.value = currentMode;
 
-    btn.addEventListener("click", function() {
+    modeSelect.addEventListener("change", function () {
+        currentMode = modeSelect.value;
+        localStorage.setItem("tts_lang_mode", currentMode);
+        if (speaking) {
+            stopSpeech();
+            startSpeech();
+        }
+    });
+
+    btn.addEventListener("click", function () {
         if (speaking) {
             if (paused) {
                 synth.resume();
@@ -32,133 +52,158 @@ document.addEventListener("DOMContentLoaded", function() {
                 updateButtonState("paused");
             }
         } else {
-            // Start speaking
-            var content = document.querySelector(".md-content__inner");
-            if (!content) return;
-
-            // Clean up text: remove icons and emojis
-            var text = getCleanText(content);
-
-            if (text.trim().length === 0) return;
-
-            speak(text);
+            startSpeech();
         }
     });
 
-    function getCleanText(element) {
-        // Clone the element to avoid modifying the actual DOM
+    stopBtn.addEventListener("click", function () {
+        stopSpeech();
+    });
+
+    function startSpeech() {
+        var content = document.querySelector(".md-content__inner");
+        if (!content) return;
+
+        queue = buildSegments(content, currentMode);
+        if (queue.length === 0) return;
+
+        currentIndex = 0;
+        speaking = true;
+        paused = false;
+        updateButtonState("playing");
+        speakNext();
+    }
+
+    function stopSpeech() {
+        synth.cancel();
+        speaking = false;
+        paused = false;
+        queue = [];
+        currentIndex = 0;
+        updateButtonState("stopped");
+    }
+
+    function buildSegments(element, mode) {
         var clone = element.cloneNode(true);
 
-        // Remove known icon classes (MkDocs Material uses .twemoji, FontAwesome, etc.)
-        // Also remove permalinks and copy buttons
+        // Convert <br> tags to newline characters before extracting innerText so bilingual pairs split cleanly
+        clone.querySelectorAll("br").forEach(function (br) {
+            br.replaceWith("\n");
+        });
+
+        // Strip code blocks, LaTeX math formulas, diagrams, icons, copy buttons, and navigation anchors
         var selectorsToRemove = [
-            '.twemoji', 
-            '.icon', 
-            '.fa', '.fas', '.far', '.fab', 
-            '.headerlink', 
-            '.md-clipboard'
+            "pre",
+            "code",
+            ".highlight",
+            ".mermaid",
+            ".arithmatex",
+            ".katex",
+            ".katex-mathml",
+            ".katex-html",
+            ".MathJax",
+            ".twemoji",
+            ".icon",
+            ".fa",
+            ".fas",
+            ".far",
+            ".fab",
+            ".headerlink",
+            ".md-clipboard",
+            "script",
+            "style"
         ];
-        
-        var elementsToRemove = clone.querySelectorAll(selectorsToRemove.join(','));
-        elementsToRemove.forEach(function(el) {
+        clone.querySelectorAll(selectorsToRemove.join(",")).forEach(function (el) {
             el.remove();
         });
 
-        var text = clone.innerText;
+        var rawLines = clone.innerText.split(/\r?\n/);
+        var emojiRegex =
+            /[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F700}-\u{1F77F}\u{1F780}-\u{1F7FF}\u{1F800}-\u{1F8FF}\u{1F900}-\u{1F9FF}\u{1FA00}-\u{1FA6F}\u{1FA70}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{2300}-\u{23FF}]/gu;
 
-        // Regex to remove Unicode emojis and symbols
-        var emojiRegex = /[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F700}-\u{1F77F}\u{1F780}-\u{1F7FF}\u{1F800}-\u{1F8FF}\u{1F900}-\u{1F9FF}\u{1FA00}-\u{1FA6F}\u{1FA70}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{2300}-\u{23FF}]/gu;
-        
-        text = text.replace(emojiRegex, '');
+        var segments = [];
+        rawLines.forEach(function (line) {
+            // Strip inline LaTeX $...$ if not yet rendered and clean table pipes
+            var cleaned = line
+                .replace(/\$\$[\s\S]*?\$\$/g, "")
+                .replace(/\$[^$\n]+\$/g, "")
+                .replace(emojiRegex, "")
+                .replace(/\|/g, " ")
+                .trim();
+            if (!cleaned || cleaned.length < 2) return;
 
-        return text;
+            var cjkCount = (cleaned.match(/[\u4e00-\u9fa5]/g) || []).length;
+            var latinCount = (cleaned.match(/[a-zA-Z]/g) || []).length;
+            var isChinese = cjkCount >= 2 && cjkCount * 3 >= latinCount;
+
+            if (mode === "zh") {
+                if (isChinese) {
+                    segments.push({ text: cleaned, lang: "zh-CN" });
+                }
+            } else if (mode === "en") {
+                if (!isChinese && latinCount > 3) {
+                    segments.push({ text: cleaned, lang: "en-US" });
+                }
+            } else {
+                segments.push({
+                    text: cleaned,
+                    lang: isChinese ? "zh-CN" : "en-US"
+                });
+            }
+        });
+
+        return segments;
     }
 
-    function speak(text) {
-        // Cancel any current speech
-        synth.cancel();
+    function speakNext() {
+        if (!speaking || currentIndex >= queue.length) {
+            stopSpeech();
+            return;
+        }
 
-        var utterance = new SpeechSynthesisUtterance(text);
-        
-        // Detect language roughly (default to page lang or en)
-        // MkDocs Material sets <html lang="...">
-        var lang = document.documentElement.lang || 'en';
-        utterance.lang = lang;
+        var item = queue[currentIndex];
+        var utterance = new SpeechSynthesisUtterance(item.text);
+        utterance.lang = item.lang;
+        utterance.rate = 1.05;
 
-        // Optional: Select a better voice if available
-        // var voices = synth.getVoices();
-        // ... logic to pick voice ...
-
-        utterance.onstart = function() {
-            speaking = true;
-            paused = false;
-            updateButtonState("playing");
+        utterance.onend = function () {
+            if (!speaking) return;
+            currentIndex++;
+            speakNext();
         };
 
-        utterance.onend = function() {
-            speaking = false;
-            paused = false;
-            updateButtonState("stopped");
-        };
-
-        utterance.onerror = function() {
-            speaking = false;
-            paused = false;
-            updateButtonState("stopped");
+        utterance.onerror = function () {
+            if (!speaking) return;
+            currentIndex++;
+            speakNext();
         };
 
         synth.speak(utterance);
-        currentUtterance = utterance;
     }
 
     function updateButtonState(state) {
         if (state === "playing") {
             btn.innerHTML = '<span class="tts-icon">⏸</span> <span class="tts-text">Pause</span>';
             btn.classList.add("tts-playing");
+            stopBtn.style.display = "inline-flex";
         } else if (state === "paused") {
             btn.innerHTML = '<span class="tts-icon">▶</span> <span class="tts-text">Resume</span>';
             btn.classList.remove("tts-playing");
+            stopBtn.style.display = "inline-flex";
         } else {
             btn.innerHTML = '<span class="tts-icon">🔊</span> <span class="tts-text">Listen</span>';
             btn.classList.remove("tts-playing");
+            stopBtn.style.display = "none";
         }
     }
 
-    // Handle page visibility change (stop audio if user leaves tab?)
-    // document.addEventListener("visibilitychange", function() {
-    //     if (document.hidden && speaking) {
-    //         synth.pause();
-    //         paused = true;
-    //         updateButtonState("paused");
-    //     }
-    // });
-    
-    // Handle navigation (MkDocs instant loading might not reload the script)
-    // We need to re-attach or reset if the content changes.
-    // Material for MkDocs emits a custom event when location changes.
-    // However, since this script is loaded once, the button persists.
-    // We just need to make sure we stop speaking on navigation.
-    
-    // If using navigation.instant, we might need to hook into location changes
-    // But for simplicity, let's just stop speaking when the URL changes if possible.
-    // Or rely on the user to stop it.
-    
-    // A simple way to handle "instant" navigation:
-    // The button is appended to body, so it stays. 
-    // But we should cancel speech on navigation.
     var pushState = history.pushState;
-    history.pushState = function() {
+    history.pushState = function () {
         pushState.apply(history, arguments);
-        synth.cancel();
-        speaking = false;
-        paused = false;
-        updateButtonState("stopped");
+        stopSpeech();
     };
-    
-    window.addEventListener('popstate', function() {
-        synth.cancel();
-        speaking = false;
-        paused = false;
-        updateButtonState("stopped");
+
+    window.addEventListener("popstate", function () {
+        stopSpeech();
     });
 });
