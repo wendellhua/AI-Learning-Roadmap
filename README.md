@@ -5,7 +5,7 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](http://makeapullrequest.com)
 [![Bilingual](https://img.shields.io/badge/Lang-EN%20%7C%20ZH-cyan.svg)](https://wendellhua.github.io/AI-Learning-Roadmap/)
 ![Chapters](https://img.shields.io/badge/chapters-65-blue)
-![Runnable Examples](https://img.shields.io/badge/runnable%20examples-63-success)
+![Runnable Examples](https://img.shields.io/badge/runnable%20examples-64-success)
 
 > **"The model handles probabilistic judgment; engineering enforces deterministic boundaries."**  
 > **“模型负责不确定的判断，工程负责确定的边界。”**
@@ -25,8 +25,8 @@ Most AI "roadmaps" are link lists. This one is a **book you can run**.
 
 | | Typical roadmap 常见路线图 | **This repo 本项目** |
 | :--- | :--- | :--- |
-| **Depth 深度** | Tool names and tutorials links<br>工具名与教程外链 | 65 chapters, ~19k lines, each built as *one-sentence essence → layered architecture → trade-offs & verification*<br>65 篇正文、约 1.9 万行，统一为“一句话定性 → 分层架构 → 权衡与验证” |
-| **Code 代码** | Snippets that may not run<br>未验证的片段 | **63 self-contained Python examples; 40 end in real `assert`s**, 38 need only the standard library<br>**63 个带断言的独立示例**，其中 38 个仅依赖标准库 |
+| **Depth 深度** | Tool names and tutorials links<br>工具名与教程外链 | 66 chapters, ~20k lines, each built as *one-sentence essence → layered architecture → trade-offs & verification*<br>66 篇正文、约 2 万行，统一为“一句话定性 → 分层架构 → 权衡与验证” |
+| **Code 代码** | Snippets that may not run<br>未验证的片段 | **64 self-contained Python examples; 41 end in real `assert`s**, 39 need only the standard library<br>**64 个独立示例**，其中 41 个以真实断言收尾、39 个仅依赖标准库 |
 | **Source dives 源码拆解** | "Awesome list" of repos<br>仓库合集 | Mechanism-level teardowns of **Claude Code, OpenAI Agents SDK, MiniTutor, next-ai-draw-io, graphify, paperclip**, each re-implemented in a small script<br>对六个旗舰项目做机制级拆解，并各自用小脚本复现 |
 | **Honesty 诚实度** | Everything "just works"<br>一切都“很简单” | Failure modes, CVEs, and the gap between the tutorial version and upstream are written down<br>失败模式、真实 CVE、教学实现与上游的差距都明文写出 |
 | **Language 语言** | Pick one<br>二选一 | Paragraph-level EN ↔ 中文 pairing, plus a built-in **bilingual text-to-speech** player<br>段落级中英对照，内置**双语语音朗读** |
@@ -78,7 +78,7 @@ graph TD
 | **03** | [AI Agent Development<br>Agent 全栈开发](docs/03_AI_Agent_Development/index.md) | LangChain/LangGraph production stack, structured output, memory with Postgres, middleware, HITL, MCP, Agent Skills, multi-agent, tracing<br>LangGraph 生产栈、结构化输出、Postgres 记忆、中间件、人机协同、MCP、Skills、多智能体、可观测 | 11 |
 | **04** | [AI Coding & SDD<br>AI 编程与规范驱动开发](docs/04_AI_Coding_and_SDD/index.md) | From vibe coding to spec-driven development with Cursor, Claude Code, CodeBuddy and OpenSpec<br>从“凭感觉生成”到规范驱动开发 | 3 |
 | **05** | [Open-Source Deep Dive<br>开源项目深度拆解](docs/05_Open_Source_Deep_Dive/index.md) | Source-level teardowns of **Claude Code**, **OpenAI Agents SDK**, **MiniTutor**, **next-ai-draw-io**, **graphify**, **paperclip**, plus a curated GitHub tour<br>六大旗舰项目的源码级拆解，外加 GitHub 精选巡礼 | 22 |
-| **06** | [Interview, Evals & Career<br>面试、评测与职业跃迁](docs/06_AI_Interview_and_Career/index.md) | **Agent Interview Bible (9 topics)**, evaluation methodology (4D gated score, MVVP judge calibration, PASF scoring, TCO), 6-pillar career model, resume guide<br>**Agent 面试宝典（9 讲）**、评测方法论（四维门控评分、MVVP、PASF、TCO）、六维职业模型、简历指南 | 14 |
+| **06** | [Interview, Evals & Career<br>面试、评测与职业跃迁](docs/06_AI_Interview_and_Career/index.md) | **Agent Interview Bible (9 topics)**, evaluation methodology (4D gated score, MVVP judge calibration, PASF scoring, TCO, eval-set construction for 7 agent types), 6-pillar career model, resume guide<br>**Agent 面试宝典（9 讲）**、评测方法论（四维门控评分、MVVP、PASF、TCO、七类 Agent 评测集构建）、六维职业模型、简历指南 | 15 |
 
 > Every chapter ends with **interview deep-dive questions**, a **self-check checklist** and **references**.  
 > 每一章末尾都配有**面试追问**、**自检清单**与**参考资料**。
@@ -119,8 +119,8 @@ python3 tool_reliability_suite.py   # e.g. the 6.1 idempotency example
 
 ## 🧪 Example Index | 示例索引
 
-All 63 runnable examples, with their chapter and dependencies, are listed in the [**Hardcore Lab**](docs/lab/index.md).  
-全部 63 个可运行示例及其所在章节、依赖，都收录在 [**Hardcore Lab 实验室**](docs/lab/index.md)。
+All 64 runnable examples, with their chapter and dependencies, are listed in the [**Hardcore Lab**](docs/lab/index.md).  
+全部 64 个可运行示例及其所在章节、依赖，都收录在 [**Hardcore Lab 实验室**](docs/lab/index.md)。
 
 ## 🤝 Contributing | 参与贡献
 

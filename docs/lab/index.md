@@ -1,13 +1,13 @@
 # 🧪 Hardcore Lab | 开发者实验室
 
-> **Every example in this site is a complete, copy-paste-runnable Python file; 40 of the 63 also end in real assertions.** This page is the index.
-> **站内每个示例都是完整、可直接复制运行的 Python 文件，其中 40 个还以真实断言收尾。** 本页是它们的总索引。
+> **Every example in this site is a complete, copy-paste-runnable Python file; 41 of the 64 also end in real assertions.** This page is the index.
+> **站内每个示例都是完整、可直接复制运行的 Python 文件，其中 41 个还以真实断言收尾。** 本页是它们的总索引。
 
 > Examples that call a model, a database or another live service cannot assert on a fixed output, so they print results for you to inspect instead.
 > 需要调用模型、数据库等外部服务的示例无法对固定输出做断言，因此只打印结果供你检查。
 
-**63 examples · 38 need only the Python standard library · 25 need a few `pip install`s.**
-**共 63 个示例 · 其中 38 个仅需 Python 标准库 · 其余 25 个需要少量 `pip install`。**
+**64 examples · 39 need only the Python standard library · 25 need a few `pip install`s.**
+**共 64 个示例 · 其中 39 个仅需 Python 标准库 · 其余 25 个需要少量 `pip install`。**
 
 ---
 
@@ -101,7 +101,7 @@
 | `ai_native_app_patterns.py` | [GitHub Curated (1): AI-Native Open-Source Applications](../05_Open_Source_Deep_Dive/07_GitHub_Curated/01_AI_Native_Open_Source_Apps.md) | Standard library only<br>仅标准库 |
 | `demystify_by_building.py` | [GitHub Curated (2): Hardcore CS & AI Engineering Repositories](../05_Open_Source_Deep_Dive/07_GitHub_Curated/02_Hardcore_CS_and_AI_Repositories.md) | Standard library only<br>仅标准库 |
 
-### 06 · Interview, Evals & Career | 面试、评测与职业跃迁  (14)
+### 06 · Interview, Evals & Career | 面试、评测与职业跃迁  (15)
 
 | Example 示例 | Chapter 所在章节 | Dependencies 依赖 |
 | :--- | :--- | :--- |
@@ -117,6 +117,7 @@
 | `app_and_output_qa_gate.py` | [Evaluation Methodology (1): Local LLM Quantized Benchmarking & Multimodal AI App QA](../06_AI_Interview_and_Career/02_Evaluation_Methodology/01_LLM_and_App_Quality_Assurance.md) | Standard library only<br>仅标准库 |
 | `agent_eval_toolkit.py` | [Evaluation Methodology (2): Agent Evals, Benchmark Adaptation & Top-5 Industry Platforms](../06_AI_Interview_and_Career/02_Evaluation_Methodology/02_Agent_Evals_and_Top5_Industry_Solutions.md) | Standard library only<br>仅标准库 |
 | `enterprise_implementation_calc.py` | [Evaluation Methodology (3): Enterprise Agent Implementation Playbook, PASF Scoring & TCO](../06_AI_Interview_and_Career/02_Evaluation_Methodology/03_Enterprise_Agent_Implementation_Guide.md) | Standard library only<br>仅标准库 |
+| `eval_set_builder.py` | [Evaluation Methodology (4): Enterprise Agent Eval-Set Construction](../06_AI_Interview_and_Career/02_Evaluation_Methodology/04_Enterprise_Agent_Eval_Set_Construction.md) | Standard library only<br>仅标准库 |
 | `career_competency_planner.py` | [Career & Resume (1): AI-Era Career Planning, Core Competencies & 4-Stage Evolution](../06_AI_Interview_and_Career/03_Career_and_Resume/01_AI_Era_Career_Planning_and_Competencies.md) | Standard library only<br>仅标准库 |
 | `ai_resume_pro_engine.py` | [Career & Resume (2): High-Converting AI Engineer Resume Guide & Building `AI Resume Pro`](../06_AI_Interview_and_Career/03_Career_and_Resume/02_AI_Engineer_Resume_Guide_and_ResumePro.md) | Standard library only<br>仅标准库 |
 

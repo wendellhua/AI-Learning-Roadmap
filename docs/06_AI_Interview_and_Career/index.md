@@ -6,7 +6,7 @@
 
 ---
 
-## 🗺️ Module Syllabus | 模块全景导航（共 14 篇核心专题）
+## 🗺️ Module Syllabus | 模块全景导航（共 15 篇核心专题）
 
 ### 6.1 2026 AI Agent High-Frequency Interview Bible | 2026 AI Agent 高频面试通关宝典（9 篇）
 
@@ -24,13 +24,14 @@
 
 ---
 
-### 6.2 Production-Grade LLM & Agent Evaluation Methodology | 大模型与 Agent 生产级评测体系（3 篇）
+### 6.2 Production-Grade LLM & Agent Evaluation Methodology | 大模型与 Agent 生产级评测体系（4 篇）
 
 | # | Chapter 专题章节 | Core Engineering Deliverables 核心工程交付物 |
 | :--- | :--- | :--- |
 | **01** | [Local LLM Quantized Benchmarking & Multimodal AI App QA](02_Evaluation_Methodology/01_LLM_and_App_Quality_Assurance.md)<br>大模型本地量化测评与多模态 AI 应用全维度质量保障 | Controlled-variable local benchmark protocol + **Dual-Track QA Master Plan** (Track A: Functional, Perf, Stability, Compat, Usability, P0 Red-Team Security; Track B: Statistical Output Evals).<br>本地量化控制变量横评规范 + 双模型多模态 AI 助手“应用本体 + 产出物统计”双轨 QA 方案。 |
 | **02** | [Agent Evals, Benchmark Adaptation & Top-5 Industry Platforms](02_Evaluation_Methodology/02_Agent_Evals_and_Top5_Industry_Solutions.md)<br>Agent 评测工程、基准改造与 TOP5 行业平台全景 | 4D Safety-Gated Score, **MVVP Judge Calibration** (AB/BA swap, Cohen's $\kappa$), **Fleiss' $\kappa > 0.75$** annotation QC, *First Divergence Point* trace debugging, and **Top-5 Platforms** (`DeepEval`, `Arize Phoenix`, `Patronus Lynx/GLIDER`, `Galileo Luna`, `LangSmith`).<br>四维门控评分、MVVP 消除裁判三大偏见、首个偏离点轨迹归因、TOP5 评测平台与 2026 六层工具栈。 |
 | **03** | [Enterprise Agent Implementation Playbook, PASF Scoring & TCO](02_Evaluation_Methodology/03_Enterprise_Agent_Implementation_Guide.md)<br>企业级 Agent 五阶段实施方法论、适配度评估与选型账本 | Pre-project gate (`ARR` + 7 Red Lines + `PASF` 8D rubric), **5-Phase Implementation Playbook** (20 Discovery Questions, `Agent Charter`, 3-Layer KB, Shadow Mode, 10 Iron Laws), and **3-Year TCO / Botsitting-Adjusted ROI Calculator**.<br>立项门禁（`ARR + PASF`）、五阶段实施方法论、十条避坑铁律与三年 TCO / 真实 ROI 账本。 |
+| **04** | [Enterprise Agent Eval-Set Construction: 7-Step System & 7 Agent-Type Blueprints](02_Evaluation_Methodology/04_Enterprise_Agent_Eval_Set_Construction.md)<br>企业级 Agent 评测集构建方案：七步系统方法与七类 Agent 分型蓝图 | Three assets & five splits, label-driven case schema (`L0–L4 × R0–R4`), risk-based mix and **what your sample size can prove** (Wilson, zero-event bound), unbiased `pass^k`, red lines mapped to all 10 **OWASP ASI** risks, and blueprints for **RAG, Transactional, Data, Coding, GUI, Deep-Research and Multi-Agent** agents.<br>三类资产与五个切分、标签驱动的用例 Schema、按风险配比与“样本量能证明什么”、`pass^k` 无偏估计、完整映射 OWASP ASI 的红线，以及七类 Agent 分型评测集蓝图。 |
 
 ---
 

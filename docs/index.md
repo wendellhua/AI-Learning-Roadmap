@@ -97,8 +97,8 @@ Not sure where to start? Pick the track that matches your current background and
 ### 🎯 [06. AI Interview, Evaluation & Career | AI 面试、评测体系与职业跃迁](./06_AI_Interview_and_Career/index.md)
 - **2026 AI Agent High-Frequency Interview Bible**: 9 core technical modules covering Harness/Loop/Graph architectures, Skill/MCP routing, Tool idempotency & loop defense, Context handoff, 3-year Memory management, Intent funnel, Completion verification, Cost control, and Vector DB trade-offs.
   <br>**2026 AI Agent 高频面试通关宝典**：9 大核心专题与“一句话定性 → 分层架构 → 权衡验证”高分答题骨架。
-- **Production Evals**: local LLM benchmarking and dual-track app QA, 4D safety-gated Agent score, `LLM-as-a-Judge` calibration (MVVP), Top-5 evaluation platforms, and the enterprise rollout playbook (PASF scoring, 3-year TCO).
-  <br>**生产级评测体系**：本地大模型量化测评与双轨应用 QA、四维安全门控 Agent 评分、模型裁判校准（MVVP）、TOP5 评测平台，以及企业级落地方法论（PASF 评分、三年 TCO）。
+- **Production Evals**: local LLM benchmarking and dual-track app QA, 4D safety-gated Agent score, `LLM-as-a-Judge` calibration (MVVP), Top-5 evaluation platforms, the enterprise rollout playbook (PASF scoring, 3-year TCO), and an enterprise eval-set construction method with blueprints for 7 agent types.
+  <br>**生产级评测体系**：本地大模型量化测评与双轨应用 QA、四维安全门控 Agent 评分、模型裁判校准（MVVP）、TOP5 评测平台，企业级落地方法论（PASF 评分、三年 TCO），以及企业级 Agent 评测集构建方法与七类 Agent 分型蓝图。
 - **Career Growth**: the 6-pillar AI engineer competency model, three high-leverage career tracks, and a resume guide with the `AI Resume Pro` diagnosis engine.
   <br>**职业跃迁**：AI 工程师六维能力模型、三条高溢价赛道，以及带 `AI Resume Pro` 诊断引擎的简历指南。
 
